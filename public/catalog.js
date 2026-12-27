@@ -1,0 +1,41 @@
+export const categories = [
+  { id: 'neck', name: 'Neck designs', image: 'round-boat.png', description: 'From timeless front necks to statement backs.' },
+  { id: 'kurti', name: 'Kurtis', image: 'kurti-pair.png', description: 'Everyday silhouettes with a personal fit.' },
+  { id: 'blouse', name: 'Blouse designs', image: 'blouse-classic.png', description: 'Beautiful front and back neckline details.' },
+  { id: 'sleeve', name: 'Sleeve styles', image: 'sleeve-bell.png', description: 'Finishing touches, from classic to expressive.' },
+  { id: 'bottom', name: 'Bottom styles', image: 'bottoms.png', description: 'Explore flowing and tailored pairings.' }
+];
+const item = (id, category, name, image, detail, extra = null) => ({ id, category, name, image: image + '.png', detail, extra });
+export const designs = [
+  item('FN-001–002','neck','Round & boat neck','round-boat','Two soft, timeless front necklines.'),
+  item('FN-003–004','neck','Square & sweetheart','square-heart','Defined lines and a gentle curved neckline.'),
+  item('FN-005–006','neck','V & leaf V neck','v-leaf','A classic V and a softer leaf shaped variation.'),
+  item('AN-001–002','neck','Notched V neck','notch','Deep and small V notches on a round base.'),
+  item('AN-003–004','neck','Keyhole & geometric notch','keyhole','Decorative front openings.'),
+  item('AN-005–006','neck','Centre & horizontal cutout','cutout','Statement cutouts for the front neckline.'),
+  item('BN-001–002','neck','Round & boat back','back-basic','Basic back neck collection.'),
+  item('BN-003','neck','Square back','back-square','A clean square back neckline.'),
+  item('ABN-003–005','neck','V, leaf V & sweetheart back','back-advanced','A collection of shaped back necklines',50),
+  item('ABN-009','neck','Dori tie back','back-dori','A back neckline finished with a tie.',100),
+  item('ABN-010','neck','Statement cut back','back-statement','A structured statement back.',100),
+  item('ABN-013–014','neck','Corset dori back','back-premium','Deep round and square back options with lacing.',200),
+  item('K-01','kurti','Simple kurti','kurti-simple','Straight cut kurti with a basic neckline and sleeves.',300),
+  item('K-02','kurti','A-line kurti','kurti-aline','An A-line silhouette with a closed side slit.',350),
+  item('K-03','kurti','Princess cut A-line','kurti-princess','A princess cut silhouette with an A-line shape.',450),
+  item('K-04','kurti','Angrakha kurti','kurti-angrakha','An overlapping traditional style with dori ties.',450),
+  item('K-05','kurti','Kurti with lining','kurti-lined','A straight kurti with lining for structure and opacity.',450),
+  item('BL-01','blouse','Classic blouse necks','blouse-classic','Round, V, sweetheart and boat neck references.'),
+  item('BL-02','blouse','Modern blouse necks','blouse-modern','Square, keyhole, notched, scalloped and dori styles.',50),
+  item('BL-03','blouse','Statement blouse backs','blouse-back','Decorative back openings and tie details.'),
+  item('SL-01','sleeve','Bell sleeve','sleeve-bell','A flared sleeve with a graceful finish.',150),
+  item('SL-02','sleeve','Bishop sleeve','sleeve-bishop','A gathered sleeve with a fitted cuff.',150),
+  item('SL-03','sleeve','Petal sleeve','sleeve-petal','Overlapping petal shaped sleeve edges.',150),
+  item('SL-04','sleeve','Cuff sleeve','sleeve-cuff','A gathered sleeve with a defined cuff.',100),
+  item('SL-05','sleeve','Slit sleeve','sleeve-slit','A sleeve with an open slit detail.',100),
+  item('SL-06','sleeve','Puff sleeve','sleeve-puff','A softly gathered short sleeve.',100),
+  item('SL-07','sleeve','Classic sleeve lengths','sleeve-length','Full, elbow, cap, short and three quarter options.'),
+  item('BT-01','bottom','Bottom style collection','bottoms','Explore wide leg, straight, flared and draped pairings.'),
+  item('BT-02','bottom','Sharara style','bottom-sharara','A flowing flared lower silhouette.'),
+  item('BT-03','bottom','Dhoti style','bottom-dhoti','A softly draped traditional bottom.'),
+  item('BT-04','bottom','Flared bottom','bottom-flare','A fitted upper leg with a flared lower panel.')
+];

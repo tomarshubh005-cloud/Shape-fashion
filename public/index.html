@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d67">
+  <meta name="description" content="Shape Fashion Studio — modern women's fashion and custom design consultations, founded by Arpita.">
+  <title>Shape Fashion Studio</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Shape Fashion Studio home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M22 2 42 22 22 42 2 22 22 2Z"/><path d="M29 13c-2-2-4-3-8-3-5 0-8 3-8 7 0 8 15 5 15 12 0 3-3 5-7 5-4 0-7-2-9-4"/></svg></span>
+        <span class="brand-type"><strong>SHAPE</strong><small>FASHION STUDIO</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#catalogue" data-nav="catalogue">Design catalogue</a>
+        <a href="#studio" data-nav="studio">Our studio</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="search-button" aria-label="Search designs" title="Search designs"></button>
+        <a class="icon-button saved-link" href="#saved" aria-label="Saved designs" title="Saved designs"></a>
+        <button class="button primary header-book" data-book>Book a consultation</button>
+        <button class="icon-button menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false"></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#home">Home</a><a href="#catalogue">Design catalogue</a><a href="#studio">Our studio</a><a href="#contact">Contact</a><a href="#saved">Saved designs</a>
+      <button class="button primary" data-book>Book a consultation</button>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><a class="footer-brand" href="#home">SHAPE</a><p>Fashion Studio · Founded by Arpita</p></div>
+      <div class="footer-links"><a href="#catalogue">Design catalogue</a><a href="#studio">Our studio</a><a href="#contact">Contact</a><button data-book>Consultations</button><a href="#studio-admin">Admin dashboard</a></div>
+      <address class="contact-links">
+        <strong>Contact the studio</strong>
+        <a href="mailto:arpitasaxena581@gmail.com">arpitasaxena581@gmail.com</a>
+        <a href="tel:+917900402589">+91 7900402589</a>
+        <a href="https://www.instagram.com/shapefashionstudio/" target="_blank" rel="noopener noreferrer">Instagram @shapefashionstudio</a>
+      </address>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Shape Fashion Studio</div>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><button class="icon-button close-dialog" aria-label="Close dialog"></button><div id="dialog-content"></div></div></dialog>
+  <dialog id="zoom-dialog" aria-labelledby="zoom-title">
+    <div class="zoom-shell">
+      <div class="zoom-toolbar">
+        <div><small>Design viewer</small><h2 id="zoom-title">Design</h2></div>
+        <div class="viewer-actions">
+          <button class="zoom-reference" id="zoom-reference" hidden>Full reference</button>
+          <button class="viewer-button" id="zoom-enlarge">Enlarge</button>
+          <button class="viewer-button" id="zoom-reset">Fit image</button>
+          <button class="viewer-button" id="zoom-close" aria-label="Close design viewer">Close</button>
+        </div>
+      </div>
+      <div class="zoom-stage" id="zoom-stage" tabindex="0" aria-label="Design image viewer. Press Enter to enlarge, and use arrow keys to move.">
+        <div class="zoom-frame" id="zoom-frame"><img id="zoom-image" alt="" draggable="false"></div>
+      </div>
+      <div class="zoom-controls">
+        <p class="viewer-desktop-hint">Click to enlarge. Drag the enlarged image to explore.</p>
+        <p class="viewer-touch-hint">Tap to enlarge. Drag or pinch to explore.</p>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
