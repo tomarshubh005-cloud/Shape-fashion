@@ -87,7 +87,7 @@ const app = async (req,res) => {
         let design=null, date=null, time=null;
         if (kind === 'quote') {
           design=clean(b.design,30);
-          if (!cms.published().designs.some(d=>d.id===design)) return json(res,400,{error:'Please select a design.'});
+          if (!(await cms.published()).designs.some(d=>d.id===design)) return json(res,400,{error:'Please select a design.'});
         } else {
           date=clean(b.date,10); time=clean(b.time,5);
           if (!validDate(date) || !times.includes(time)) return json(res,400,{error:'Please choose a valid future date and time.'});

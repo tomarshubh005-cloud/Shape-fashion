@@ -57,7 +57,7 @@ test('Shape Fashion storefront and API smoke checks', async t => {
   let bookingId, quoteId;
 
   await t.test('homepage, scripts, styles and catalog images are served', async () => {
-    for (const url of ['/','/app.js','/zoom.js','/catalog.js','/style.css','/mark.svg']) {
+    for (const url of ['/','/app.js','/zoom.js','/catalog.js','/style.css','/mark.svg','/images/shape-fashion-logo.png']) {
       const res=await fetch(base+url,{method:'HEAD'});
       assert.equal(res.status,200,url);
     }

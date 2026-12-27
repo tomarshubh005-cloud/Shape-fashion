@@ -254,7 +254,7 @@ function studio() {
 }
 const contactMethods=[
   {name:'Call us',value:'+91 7900402589',href:'tel:+917900402589',icon:'phone'},
-  {name:'Email us',value:'arpitasaxena581@gmail.com',href:'mailto:arpitasaxena581@gmail.com',icon:'mail'},
+  {name:'Email us',value:'arpitasaxena252@gmail.com',href:'mailto:arpitasaxena252@gmail.com',icon:'mail'},
   {name:'Instagram',value:'@shapefashionstudio',href:'https://www.instagram.com/shapefashionstudio/',icon:'instagram',external:true}
 ];
 function contactCards() {
