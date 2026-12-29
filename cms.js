@@ -103,7 +103,8 @@ export async function createCMS(db) {
         if(match && req.method==='GET') {
           const m=await db.get('SELECT type,bytes FROM website_media WHERE id=?',match[1]);
           if(!m) {json(res,404,{error:'Image not found.'});return true;}
-          res.writeHead(200,{'Content-Type':m.type,'Cache-Control':'no-store'});res.end(m.bytes);return true;
+          const bytes=Buffer.isBuffer(m.bytes)?m.bytes:Buffer.from(m.bytes);
+          res.writeHead(200,{'Content-Type':m.type,'Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(bytes);return true;
         }
       } catch(err) {
         json(res,400,{error:err.message || 'Unable to save changes.'});return true;
@@ -116,8 +117,9 @@ export async function createCMS(db) {
       const used=content.designs.some(d=>d.image===p) || content.sections.some(s=>s.enabled && s.image===p);
       const m=used && await db.get('SELECT type,bytes FROM website_media WHERE id=?',match[1]);
       if(!m) {json(res,404,{error:'Image not found.'});return true;}
-      res.writeHead(200,{'Content-Type':m.type,'Cache-Control':'no-cache'});
-      res.end(req.method==='HEAD'?undefined:m.bytes);return true;
+      const bytes=Buffer.isBuffer(m.bytes)?m.bytes:Buffer.from(m.bytes);
+      res.writeHead(200,{'Content-Type':m.type,'Content-Length':bytes.length,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
+      res.end(req.method==='HEAD'?undefined:bytes);return true;
     }
     return false;
   }
